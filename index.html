@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <body id="all">
+        <center>
+            <h1 id="header">If you're seeing this, something went wrong.</h1>
+        </center>
+    </body>
+</html>
+<script>
+    let start = new Date(Date.UTC(2026,5,14,12));
+    let today = new Date();
+
+    function date() {
+        let canon = new Date((start.getTime() + today.getTime())/2);
+
+        let dd = String(canon.getDate()).padStart(2, '0');
+        let mm = String(canon.getMonth() + 1).padStart(2, '0'); //January is 0!
+        let yyyy = canon.getFullYear();
+
+        let time = (today.getDate() - start.getDate()) % 2 == 0 ? "Day" : "Night";
+
+        return yyyy + "-" + mm + "-" + dd + " @ " + time;
+    }
+
+    document.getElementById("header").innerHTML = date();
+
+    if ((today.getDate() - start.getDate()) % 2 == 1)
+    {
+        document.getElementById("all").style.color = "gray";
+        document.getElementById("all").style.backgroundColor = "#292929";
+    }
+
+</script>
+
+<style>
+    body {
+        background-color:rgb(136, 136, 136);
+        color:lightgray;
+    }
+</style>
